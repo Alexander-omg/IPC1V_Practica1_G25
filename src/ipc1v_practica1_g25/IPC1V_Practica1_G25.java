@@ -6,8 +6,8 @@ public class IPC1V_Practica1_G25 {
 
    
     public static void main(String[] args) {
-      
-        
+        System.out.println("hola mundo");
+        System.out.println("hola git");
         
         
         
