@@ -36,7 +36,7 @@ public class MATRIZ {
 
             System.out.print(letra + " ");
 
-            if (letra == 'C') {
+            if (letra == 'C') {     //pasillo
                 System.out.print("  ");
             }
         }
