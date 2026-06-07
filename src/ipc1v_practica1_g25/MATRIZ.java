@@ -13,47 +13,45 @@ public class MATRIZ {
 
         mostrarCabina();
 
-        reservarAsiento();
+        venderAsiento();
 
+        System.out.println("\nCABINA ACTUALIZADA:");
         mostrarCabina();
     }
 
-    //Inicializar cabina
     public static void inicializarCabina() {
 
-        for (int i = 0; i < 20; i++) {
-            for (int j = 0; j < 6; j++) {
-                cabina[i][j] = "L";
+        for (int fila = 0; fila < 20; fila++) {
+            for (int columna = 0; columna < 6; columna++) {
+                cabina[fila][columna] = "L";
             }
         }
     }
 
-    // Mostrar cabina con A-F y pasillo C-D
     public static void mostrarCabina() {
 
-        System.out.print("\t");
-        char letra = 'A';
+        System.out.print("      ");
 
-        for (int j = 0; j < 6; j++) {
+        for (char letra = 'A'; letra <= 'F'; letra++) {
+
             System.out.print(letra + " ");
-            letra++;
 
-            if (j == 2) {
-                System.out.print("  "); // espacio pasillo
+            if (letra == 'C') {
+                System.out.print("  ");
             }
         }
 
         System.out.println();
 
-        for (int i = 0; i < 20; i++) {
+        for (int fila = 0; fila < 20; fila++) {
 
-            System.out.print(i + "\t");
+            System.out.printf("%2d    ", fila + 1);
 
-            for (int j = 0; j < 6; j++) {
+            for (int columna = 0; columna < 6; columna++) {
 
-                System.out.print(cabina[i][j] + " ");
+                System.out.print(cabina[fila][columna] + " ");
 
-                if (j == 2) {
+                if (columna == 2) {
                     System.out.print("|| ");
                 }
             }
@@ -62,29 +60,99 @@ public class MATRIZ {
         }
     }
 
-    // Reservar asiento
-    public static void reservarAsiento() {
+    public static int[] convertirAsiento(String asiento) {
 
-        System.out.println("\n--- RESERVAR ASIENTO ---");
+        asiento = asiento.toUpperCase();
 
-        System.out.print("Fila (0-19): ");
-        int fila = sc.nextInt();
+        char letra = asiento.charAt(0);
 
-        System.out.print("Columna (A-F): ");
-        char colLetra = sc.next().toUpperCase().charAt(0);
+        int columna = letra - 'A';
 
-        int col = colLetra - 'A'; // convertir letra a número
+        int fila = Integer.parseInt(asiento.substring(1)) - 1;
 
-        if (fila < 0 || fila >= 20 || col < 0 || col >= 6) {
-            System.out.println("Posicion invalida");
+        return new int[]{fila, columna};
+    }
+
+    public static boolean esVIP(int fila) {
+
+        return fila >= 0 && fila <= 4;
+    }
+
+    public static void venderAsiento() {
+
+        System.out.print("\nIngrese asiento (Ej: C3): ");
+        String asiento = sc.next();
+
+        int[] posicion = convertirAsiento(asiento);
+
+        int fila = posicion[0];
+        int columna = posicion[1];
+
+        if (fila < 0 || fila >= 20 || columna < 0 || columna >= 6) {
+
+            System.out.println("Asiento invalido.");
             return;
         }
 
-        if (cabina[fila][col].equals("L")) {
-            cabina[fila][col] = "O";
-            System.out.println("Asiento reservado correctamente");
+        if (esVIP(fila)) {
+
+            venderVIP(fila, columna);
+
         } else {
-            System.out.println("Ese asiento ya esta ocupado");
+
+            if (cabina[fila][columna].equals("L")) {
+
+                cabina[fila][columna] = "X";
+                System.out.println("Venta realizada correctamente.");
+
+            } else {
+
+                System.out.println("El asiento no esta disponible.");
+            }
         }
+    }
+
+    public static void venderVIP(int fila, int columna) {
+
+        if (!cabina[fila][columna].equals("L")) {
+
+            System.out.println("El asiento no esta disponible.");
+            return;
+        }
+
+        // Verificar asiento adelante
+        if (fila > 0) {
+
+            if (!cabina[fila - 1][columna].equals("L")) {
+
+                System.out.println("No se puede garantizar el distanciamiento.");
+                return;
+            }
+        }
+
+        // Verificar asiento atrás
+        if (fila < 19) {
+
+            if (!cabina[fila + 1][columna].equals("L")) {
+
+                System.out.println("No se puede garantizar el distanciamiento.");
+                return;
+            }
+        }
+
+        // Vender asiento VIP
+        cabina[fila][columna] = "X";
+
+        // Bloquear adelante
+        if (fila > 0) {
+            cabina[fila - 1][columna] = "B";
+        }
+
+        // Bloquear atrás
+        if (fila < 19) {
+            cabina[fila + 1][columna] = "B";
+        }
+
+        System.out.println("Venta VIP realizada correctamente.");
     }
 }
