@@ -26,6 +26,78 @@ public class IPC1V_Practica1_G25 {
         }
 
     }
+    //mostrar la cabina()
+    public static void mostrarCabina() {
+
+        System.out.println("\n===== CABINA DEL AVION =====");
+        System.out.println("      A   B   C   D   E   F");
+
+        for (int fila = 0; fila < 20; fila++) {
+
+            System.out.printf("%2d -> ", fila + 1);
+
+            for (int columna = 0; columna < 6; columna++) {
+
+                System.out.print("[" + cabina[fila][columna] + "] ");
+
+            }
+
+            System.out.println();
+        }
+    }
+      //asientos continuos()
+    public static void buscarContiguos() {
+
+        boolean encontrado = false;
+
+        for (int fila = 0; fila < 20 && !encontrado; fila++) {
+
+            // A-B
+            if (cabina[fila][0] == 'L' && cabina[fila][1] == 'L') {
+
+                System.out.println("Asientos contiguos encontrados: A"
+                        + (fila + 1) + " y B" + (fila + 1));
+                System.out.println("Total a pagar: $100");
+
+                encontrado = true;
+            }
+
+            // B-C
+            else if (cabina[fila][1] == 'L' && cabina[fila][2] == 'L') {
+
+                System.out.println("Asientos contiguos encontrados: B"
+                        + (fila + 1) + " y C" + (fila + 1));
+                System.out.println("Total a pagar: $100");
+
+                encontrado = true;
+            }
+
+            // D-E
+            else if (cabina[fila][3] == 'L' && cabina[fila][4] == 'L') {
+
+                System.out.println("Asientos contiguos encontrados: D"
+                        + (fila + 1) + " y E" + (fila + 1));
+                System.out.println("Total a pagar: $100");
+
+                encontrado = true;
+            }
+
+            // E-F
+            else if (cabina[fila][4] == 'L' && cabina[fila][5] == 'L') {
+
+                System.out.println("Asientos contiguos encontrados: E"
+                        + (fila + 1) + " y F" + (fila + 1));
+                System.out.println("Total a pagar: $100");
+
+                encontrado = true;
+            }
+        }
+
+        if (!encontrado) {
+
+            System.out.println("No se encontraron 2 asientos contiguos disponibles.");
+        }
+    }
 
     public static void menuPrincipal() {
 
@@ -53,7 +125,7 @@ public class IPC1V_Practica1_G25 {
                     break;
 
                 case 2:
-                    System.out.println("Opcion 2");
+                    buscarContiguos();
                     break;
 
                 case 3:
@@ -61,7 +133,7 @@ public class IPC1V_Practica1_G25 {
                     break;
 
                 case 4:
-                    System.out.println("Opcion 4");
+                    mostrarCabina();
                     break;
 
                 case 5:
