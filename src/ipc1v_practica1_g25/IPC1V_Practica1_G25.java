@@ -98,7 +98,61 @@ public class IPC1V_Practica1_G25 {
             System.out.println("No se encontraron 2 asientos contiguos disponibles.");
         }
     }
+     //asientos asignados
+    public static void asignacionAutomatica() {
 
+    boolean encontrado = false;
+
+    char[] letras = {'A', 'B', 'C', 'D', 'E', 'F'};
+
+    for (int fila = 0; fila < 20 && !encontrado; fila++) {
+
+        for (int columna = 0; columna < 6 && !encontrado; columna++) {
+
+            if (cabina[fila][columna] == 'L') {
+
+                cabina[fila][columna] = 'X';
+
+                System.out.println("Asiento asignado: "
+                        + letras[columna] + (fila + 1));
+
+                encontrado = true;
+            }
+        }
+    }
+
+    if (!encontrado) {
+
+        System.out.println("No hay asientos disponibles.");
+    }
+}
+    //reporte del vuelo
+    public static void reporte() {
+
+    int ocupados = 0;
+    int libres = 0;
+
+    for (int fila = 0; fila < 20; fila++) {
+
+        for (int columna = 0; columna < 6; columna++) {
+
+            if (cabina[fila][columna] == 'X') {
+                ocupados++;
+            } else {
+                libres++;
+            }
+
+        }
+    }
+
+    double porcentaje = (ocupados * 100.0) / 120;
+
+    System.out.println("\n===== REPORTE DEL VUELO =====");
+    System.out.println("Asientos ocupados: " + ocupados);
+    System.out.println("Asientos libres: " + libres);
+    System.out.printf("Porcentaje de ocupacion: %.2f%%\n", porcentaje);
+
+}
     public static void menuPrincipal() {
 
         Scanner sc = new Scanner(System.in);
@@ -129,7 +183,7 @@ public class IPC1V_Practica1_G25 {
                     break;
 
                 case 3:
-                    System.out.println("Opcion 3");
+                    asignacionAutomatica();
                     break;
 
                 case 4:
@@ -137,7 +191,7 @@ public class IPC1V_Practica1_G25 {
                     break;
 
                 case 5:
-                    System.out.println("Opcion 5");
+                    reporte();
                     break;
 
                 case 6:
