@@ -47,7 +47,7 @@ public class IPC1V_Practica1_G25 {
     }
 
     // =========================
-    // TU PARTE (VENTA INDIVIDUAL + VIP)
+    // PARTE ALEX: (VENTA INDIVIDUAL + VIP)
     // =========================
 
     public static int[] convertirAsiento(String asiento) {
@@ -121,7 +121,7 @@ public class IPC1V_Practica1_G25 {
     }
 
     // =========================
-    // PARTE DE TU COMPAÑERO
+    // PARTE LUIS
     // =========================
 
     public static void buscarContiguos() {
