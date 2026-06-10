@@ -169,7 +169,28 @@ f384751 Implementacion de nuevas funciones en AERO-USAC
 1f3034c (origin/master, master) Inicializacion del proyecto en NetBeans
 
 ## Alex
-
+alexr@AlexPC MINGW64 ~/OneDrive/Documentos/NetBeansProjects/IPC1V_Practica1_G25/src/ipc1v_practica1_g25 (alex)
+$ git log --oneline
+3161cf3 (HEAD -> alex, origin/alex) Update IPC1V_Practica1_G25.java
+b3eb42a IPC1V_Practica1_G25_FINAL
+2c1201b :wqMerge branch 'luis' into alex
+070cb64 (origin/luis, luis) Ultimos ajustes de mi parte de la practica
+fc918f1 Avances en detalles en lo requerido
+780a53b Avances del 9 de junio
+f384751 Implementacion de nuevas funciones en AERO-USAC
+2b20316 Menu AERO-USAC implementado
+3001c99 Update MATRIZ.java
+3aacb0b MATRIZ COMPLETA
+809da78 CABINA TERMINADA
+4e4126c cabina main
+1680486 cabina
+77f94df cabina main
+afd6af3 cabina
+c418a64 cabina
+25f9a43 Creacion de matriz de cabina y scanner
+6beb5fb primer commit
+51d4865 desde 0
+8e27837 Merge branch 'alex' of https://github.com/Alexander-omg/IPC1V_Practica1_G25 into alex ~
 ---
 
 # Aportes de los Integrantes
