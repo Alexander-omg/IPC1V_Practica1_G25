@@ -3,8 +3,8 @@ package ipc1v_practica1_g25;
 import java.util.Scanner;
 
 public class IPC1V_Practica1_G25 {
-
-    static char[][] cabina = new char[20][6];
+     //hola
+    static String[][] cabina = new String[20][6];
     static int ingresos = 0;
 
     public static void main(String[] args) {
@@ -20,7 +20,7 @@ public class IPC1V_Practica1_G25 {
 
             for (int columna = 0; columna < 6; columna++) {
 
-                cabina[fila][columna] = 'L';
+                cabina[fila][columna] = "L";
 
             }
 
@@ -58,7 +58,7 @@ public class IPC1V_Practica1_G25 {
         for (int fila = 0; fila < 20 && !encontrado; fila++) {
 
             // A-B
-            if (cabina[fila][0] == 'L' && cabina[fila][1] == 'L') {
+            if (cabina[fila][0].equals("L") && cabina[fila][1].equals("L")) {
 
                 System.out.println("Asientos contiguos encontrados: A"
                         + (fila + 1) + " y B" + (fila + 1));
@@ -68,7 +68,7 @@ public class IPC1V_Practica1_G25 {
             }
 
             // B-C
-            else if (cabina[fila][1] == 'L' && cabina[fila][2] == 'L') {
+            else if (cabina[fila][1].equals("L") && cabina[fila][2].equals("L")) {
 
                 System.out.println("Asientos contiguos encontrados: B"
                         + (fila + 1) + " y C" + (fila + 1));
@@ -78,7 +78,7 @@ public class IPC1V_Practica1_G25 {
             }
 
             // D-E
-            else if (cabina[fila][3] == 'L' && cabina[fila][4] == 'L') {
+            else if (cabina[fila][3].equals("L") && cabina[fila][4].equals("L")) {
 
                 System.out.println("Asientos contiguos encontrados: D"
                         + (fila + 1) + " y E" + (fila + 1));
@@ -88,7 +88,7 @@ public class IPC1V_Practica1_G25 {
             }
 
             // E-F
-            else if (cabina[fila][4] == 'L' && cabina[fila][5] == 'L') {
+            else if (cabina[fila][4].equals("L") && cabina[fila][5].equals("L")) {
 
                 System.out.println("Asientos contiguos encontrados: E"
                         + (fila + 1) + " y F" + (fila + 1));
@@ -140,7 +140,7 @@ public class IPC1V_Practica1_G25 {
 
         for (int columna = 0; columna < 3; columna++) {
 
-            if (cabina[fila][columna] == 'X') {
+            if (cabina[fila][columna].equals("X")) {
 
                 ocupadosIzquierda++;
             }
@@ -148,7 +148,7 @@ public class IPC1V_Practica1_G25 {
 
         for (int columna = 3; columna < 6; columna++) {
 
-            if (cabina[fila][columna] == 'X') {
+            if (cabina[fila][columna].equals("X")) {
 
                 ocupadosDerecha++;
             }
@@ -186,9 +186,9 @@ public class IPC1V_Practica1_G25 {
              columna <= finColumna && !encontrado;
              columna++) {
 
-            if (cabina[fila][columna] == 'L') {
+            if (cabina[fila][columna].equals("L")) {
 
-                cabina[fila][columna] = 'X';
+                cabina[fila][columna] = "X";
 
                 ingresos += precio;
 
@@ -225,11 +225,11 @@ public class IPC1V_Practica1_G25 {
 
         for (int columna = 0; columna < 6; columna++) {
 
-            if (cabina[fila][columna] == 'L') {
+            if (cabina[fila][columna].equals("L")) {
 
                 libres++;
 
-            } else if (cabina[fila][columna] == 'X') {
+            } else if (cabina[fila][columna].equals("X")) {
 
                 ocupados++;
 
@@ -239,7 +239,7 @@ public class IPC1V_Practica1_G25 {
                     derecho++;
                 }
 
-            } else if (cabina[fila][columna] == 'B') {
+            } else if (cabina[fila][columna].equals("B")) {
 
                 bloqueados++;
             }
